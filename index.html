@@ -1,4 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>PocketHeat</title>
+<meta name="claude:search" content="PocketHeat pre-order shop for a cordless, battery-powered heated lunchbox. Turn and open a 3D model of the lunchbox, read its specs, meet the student team, and pre-order with campus pickup or delivery in the Netherlands. A warm orange product landing page with a two-step checkout, like a small webshop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;700&display=swap">
@@ -417,9 +424,71 @@ footer p{font-size:.9rem;color:var(--ink-2);max-width:54em}
 .each del{color:var(--ink-2)}
 .m-cta del{color:var(--ink-2);font-weight:700;margin-right:4px}
 .drawer-foot{display:flex;justify-content:center}
-footer .wrap{grid-template-columns:auto 1fr}
+@media (min-width:761px){footer .wrap{grid-template-columns:auto 1fr}}
 .reassure{overflow-wrap:anywhere}
+
+/* ===== PHONE ===== */
+.sm-only{display:none}
+.swipe-hint{display:none;align-items:center;gap:6px;font-size:.88rem;font-weight:800;color:var(--ink-2);margin-top:8px}
+.swipe-hint svg{width:18px;height:18px}
+@media (hover: none){.vhot{width:36px;height:36px;margin:-18px 0 0 -18px}}
+.vhint,.vnote{font-size:.82rem}
+.usp .tag{font-size:.8rem}
+@media (max-width:900px){
+  /* product first: pill, headline, 3D model, price, buttons, then the intro text */
+  .hero{padding-top:14px}
+  .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .hero-copy{display:contents}
+  .preorder-pill{order:1}
+  .hero h1{order:2}
+  .viewer{order:3}
+  .price-box{order:4;max-width:none}
+  .hero-ctas{order:5}
+  .hero .lead{order:6}
+}
+@media (max-width:600px){
+  .hero h1{font-size:clamp(1.9rem,8.6vw,2.4rem)}
+  .hero-ctas{display:grid;grid-template-columns:1fr}
+  .hero-ctas .btn{width:100%}
+  .price-now{font-size:2.1rem}
+  .vfig{height:clamp(260px,68vw,340px)}
+  .vbar{padding:8px 10px 10px;gap:6px}
+  #v-cover,#v-spin{display:none}
+  .vseg button,.vtog button{min-height:44px}
+  .strip ul{grid-template-columns:1fr 1fr;gap:10px 12px}
+  .strip li{font-size:.88rem;align-items:flex-start}
+  .strip svg{width:20px;height:20px;margin-top:2px}
+  /* explore cards: swipe sideways instead of a long stack */
+  .xgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:calc(-1 * max(16px,4vw));padding:2px max(16px,4vw) 8px;scroll-padding-inline:max(16px,4vw);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .xgrid::-webkit-scrollbar{display:none}
+  .xcard{flex:0 0 80%;scroll-snap-align:start}
+  .xcard:hover{transform:none}
+  .swipe-hint{display:flex}
+  .usp{padding:16px;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}
+  .usp .ico{width:44px;height:44px;border-radius:12px}
+  .usp .ico svg{width:26px;height:26px}
+  /* comparison: all four columns fit, ticks instead of words */
+  .compare-wrap{overflow-x:visible}
+  .compare{min-width:0;table-layout:fixed;font-size:.82rem}
+  .compare caption{padding:12px 12px 2px;font-size:1.05rem}
+  .compare th,.compare td{padding:9px 4px}
+  .compare th:first-child{width:31%;padding-left:12px}
+  .compare thead th{font-size:.78rem;line-height:1.15;vertical-align:bottom;hyphens:manual}
+  .compare .lg{display:none}
+  .sm-only{display:inline}
+  .compare .yes,.compare .no{font-size:0}
+  .compare .yes::before{content:"\2713";font-size:1.15rem}
+  .compare .no::before{content:"\2715";font-size:1rem}
+  .tiles{gap:8px}
+  .tile{padding:12px}
+  .team-photo{max-width:420px}
+  .faq-side img{width:64px}
+  .insta .wrap{gap:12px 16px}
+  .insta .btn{width:100%;justify-self:stretch}
+}
 </style>
+</head>
+<body>
 
 <header class="nav">
   <div class="wrap">
@@ -550,6 +619,7 @@ footer .wrap{grid-template-columns:auto 1fr}
         <p>Tap a card and the 3D model turns to show that part.</p>
       </div>
       <div class="xgrid" id="v-grid"></div>
+      <p class="swipe-hint" aria-hidden="true">Swipe for more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
     </div>
   </section>
 
@@ -602,12 +672,12 @@ footer .wrap{grid-template-columns:auto 1fr}
       <div class="compare-wrap">
         <table class="compare">
           <caption>How it compares</caption>
-          <thead><tr><th scope="col"></th><th scope="col">Ordinary lunchbox</th><th scope="col">Microwave</th><th scope="col">Plug-in heated box</th><th scope="col" class="us">PocketHeat</th></tr></thead>
+          <thead><tr><th scope="col"></th><th scope="col" class="us">Pocket<wbr>Heat</th><th scope="col"><span class="lg">Ordinary lunchbox</span><span class="sm-only">Normal box</span></th><th scope="col">Micro&shy;wave</th><th scope="col"><span class="lg">Plug-in heated box</span><span class="sm-only">Plug-in box</span></th></tr></thead>
           <tbody>
-            <tr><th scope="row">Warm food</th><td><span class="no">No</span></td><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td class="us"><span class="yes">Yes</span></td></tr>
-            <tr><th scope="row">Works without a socket</th><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td class="us"><span class="yes">Yes</span></td></tr>
-            <tr><th scope="row">No queue</th><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="yes">Yes</span></td><td class="us"><span class="yes">Yes</span></td></tr>
-            <tr><th scope="row">Use it anywhere</th><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td class="us"><span class="yes">Yes</span></td></tr>
+            <tr><th scope="row">Warm food</th><td class="us"><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr>
+            <tr><th scope="row">Works without a socket</th><td class="us"><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>
+            <tr><th scope="row">No queue</th><td class="us"><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="yes">Yes</span></td></tr>
+            <tr><th scope="row">Use it anywhere</th><td class="us"><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -1655,6 +1725,7 @@ const fitK = () => Math.max(1, 1.05 / (fig.clientWidth / Math.max(1, fig.clientH
 let R = null, dpr = 1, last = performance.now(), idle = 0, dirty = true, visible = true;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reduce) S.spin = false, $('v-spin').setAttribute('aria-pressed', 'false');
+if (matchMedia('(hover: none)').matches) hint.textContent = 'Swipe to turn · pinch to zoom';
 
 $('v-grid').innerHTML = SPECS.map((s, i) => `<button type="button" class="xcard" data-i="${i}"><span class="n">${i + 1}</span><b>${s.t}</b><span>${s.d}</span><em>${s.k}</em></button>`).join('');
 hs.innerHTML = SPECS.map((s, i) => `<div class="vhot off" data-i="${i}" tabindex="0" role="button" aria-label="${s.t}">${i + 1}</div>`).join('');
@@ -1748,3 +1819,6 @@ function frame(now) {
 })();
 })();
 </script>
+
+</body>
+</html>
