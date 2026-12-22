@@ -90,7 +90,7 @@ const onNetlify = /netlify\.app$/.test(location.hostname) || (location.protocol.
     $("#o-saved").hidden = true; $("#o-copybox").hidden = true;
     go(2); drawQR();
     /* saved with Netlify Forms. If that fails, the buyer is asked to send the details */
-    const ok = await save({ "form-name": "order", order: code, name, email, quantity: String(qty), delivery: shipping() ? "delivery" : "pickup", street: addr[0] || "", postcode: addr[1] || "", city: addr[2] || "", total: eur(sum) });
+    const ok = await save({ "form-name": "order", "bot-field": "", order: code, name, email, quantity: String(qty), delivery: shipping() ? "delivery" : "pickup", street: addr[0] || "", postcode: addr[1] || "", city: addr[2] || "", total: eur(sum) });
     $("#o-saved").hidden = !ok; $("#o-copybox").hidden = ok;
     $("#co-pay").focus({ preventScroll: true });
   });
@@ -111,7 +111,7 @@ const onNetlify = /netlify\.app$/.test(location.hostname) || (location.protocol.
     if (bad) { $("#wd [aria-invalid]").focus(); return; }
     const sent = new Date().toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" });
     $("#w-text").textContent = `I withdraw from my PocketHeat order.\nOrder code: ${order || "not known"}\nName: ${name}\nEmail: ${email}\nSent: ${sent}`;
-    const ok = await save({ "form-name": "withdrawal", order, name, email, sent });
+    const ok = await save({ "form-name": "withdrawal", "bot-field": "", order, name, email, sent });
     $("#w-msg").textContent = ok ? "We received your withdrawal. We will confirm it by email. Keep this copy:" : `We could not send this from the site. Please send this message to ${CONFIG.email || "@pocketheat.official on Instagram"}:`;
     $("#wd").hidden = true; $("#w-done").hidden = false;
   });
