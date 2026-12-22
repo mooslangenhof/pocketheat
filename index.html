@@ -203,6 +203,12 @@ button{cursor:pointer}
   .live .track{inset:auto var(--gutter) 2px}
 }
 
+/* Netlify's own badge sits bottom right on the free plan. Keep our buttons and labels clear of it */
+.badge .track{bottom:78px!important}
+@media(max-width:899px){.badge .bar{justify-content:flex-start}.badge .bar p{display:none}.badge .bar .btn{order:-1}.badge .track{bottom:calc(var(--bar) + 8px)!important}}
+@media(max-width:899px),(max-aspect-ratio:1/1){.badge.live .stop.first{bottom:80px}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.badge .track{bottom:2px!important;right:220px!important}.badge.live .stop.first{bottom:18px}}
+
 /* ---- where it wins ---- */
 .wins .wrap{display:grid;gap:44px clamp(32px,7vw,120px)}
 .wins table{width:100%;border-collapse:collapse}

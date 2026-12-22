@@ -294,6 +294,7 @@ document.addEventListener("click", e => {
 /* ---------- one frame loop for the tour, the viewer and the glides ---------- */
 function measure() {
   geoDirty = false; W = stage.clientWidth; H = stage.clientHeight; wide = W >= 900 && W / H > 1 || H <= 520 && W >= H; geo = { top: tour.offsetTop, span: Math.max(1, tour.offsetHeight - H) }; VW = view.clientWidth; VH = view.clientHeight;
+  if (live && !wide) { const top = nav.offsetHeight, room = Math.max(120, stops[0].offsetTop - top - 14); KEY.py[0] = 1 - 2 * (top + room / 2) / H; KEY.pw[0] = Math.max(292, 292 * .54 * W / room); }   /* phones: the first box fits the space above the headline */
   if (fx.width !== W || fx.height !== H) { fx.width = W; fx.height = H; } dirty = viewDirty = true;
 }
 let onStage = true;
@@ -339,6 +340,8 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { la
   const g = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("seen"); g.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px", threshold: .06 }); $$("[data-g]").forEach(s => { $$("[data-r]", s).forEach((r, i) => r.style.setProperty("--i", i)); g.observe(s); });
   const links = $$(".links a"), n = new IntersectionObserver(es => es.forEach(e => { const l = links.find(a => a.getAttribute("href") === "#" + e.target.id); if (l) e.isIntersecting ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current"); }), { rootMargin: "-45% 0px -50% 0px" }); ["box", "turn", "team", "questions"].forEach(id => n.observe(document.getElementById(id)));
 }
+/* Netlify adds its badge after the page loads */
+{ const look = () => { root.classList.toggle("badge", !!document.getElementById("nl-badge-frame")); geoDirty = true; wake(); }; new MutationObserver(look).observe(document.body, { childList: true }); look(); }
 function setLive(on) {
   live = on && !!R; root.classList.toggle("live", live); stops.forEach((s, i) => { s.inert = live && i !== active; }); sp = null; barWas = null; geoDirty = true; chrome(scrollY); wake();
 }
