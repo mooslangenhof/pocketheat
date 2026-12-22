@@ -325,6 +325,9 @@ button{cursor:pointer}
 .copy{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:10px;background:none;font-weight:600;transition:background .25s var(--ease),color .25s var(--ease)}
 .copy:hover{background:var(--ink);color:var(--dark-text)}
 .copy.done1{background:var(--ok);border-color:var(--ok);color:#fff}
+.mail{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.6em 1.3em;border:1px solid var(--ink);border-radius:var(--r-btn);font-weight:600;line-height:1.25;text-align:center;text-decoration:none;transition:background .25s var(--ease),color .25s var(--ease)}
+.mail:hover{background:var(--ink);color:var(--dark-text)}
+.mail:active{transform:scale(.985)}
 .todo{display:grid;gap:16px;counter-reset:t}
 .todo li{border-top:1px solid var(--line);padding-top:14px}
 .paygrid{display:grid;gap:24px}
@@ -569,6 +572,10 @@ body:has(dialog[open]){overflow:hidden}
           </div>
           <figure class="qr" id="co-qr-box"><div id="co-qr" role="img" aria-label="QR code that opens our Revolut payment page"></div><figcaption>Scan to pay on your phone.</figcaption></figure>
         </div>
+        <div class="form" id="o-backup" style="gap:10px;justify-items:start" hidden>
+          <a class="mail" id="o-mail" href="#">Send us a copy of your order</a>
+          <p class="help">This opens an email to <span data-email></span> with your order filled in. Press send, and we have a backup.</p>
+        </div>
         <div class="form" id="o-copybox" style="gap:12px" hidden>
           <p><b>Send us your order details</b> in an Instagram message to <a class="in" data-ig href="https://www.instagram.com/pocketheat.official/" target="_blank" rel="noopener">@pocketheat.official</a><span data-need-email hidden> or by email to <b data-email></b></span>:</p>
           <pre id="o-details"></pre><div><button class="copy" type="button" data-copy="o-details">Copy order details</button></div>
@@ -629,6 +636,7 @@ body:has(dialog[open]){overflow:hidden}
       <p>We only use your name, email, and address to process and deliver your order, and delete your details after fulfilment.</p>
       <ul><li><b>What we ask for:</b> your name and email address. If you choose delivery, also your street, postcode and city.</li>
         <li><b>Where it goes:</b> orders are stored with Netlify, which hosts this site. You pay through Revolut or your own bank, so we never see your card number.</li>
+        <li><b>What is added automatically:</b> Netlify stores your IP address and browser type with each order or withdrawal you send.</li>
         <li><b>What we don’t do:</b> we set no cookies, and we use no ad pixels or visitor tracking.</li>
         <li><b>Your say:</b> you can ask us to show, correct or delete your details at any time.</li></ul></section>
     <section id="l-returns" tabindex="-1"><h3>14 days to change your mind</h3>
@@ -647,7 +655,7 @@ body:has(dialog[open]){overflow:hidden}
         <p class="err" id="w-err" role="alert" hidden>Fill in your name and a full email address.</p>
         <button class="btn dark" type="submit">Confirm withdrawal</button>
       </form>
-      <div id="w-done" class="form" style="gap:12px" hidden role="status"><p id="w-msg"></p><pre id="w-text" style="margin:0;padding:15px;border:1px solid var(--line-strong);border-radius:12px;white-space:pre-wrap;font:500 1rem/1.5 var(--body)"></pre><div><button class="copy" type="button" data-copy="w-text">Copy</button></div></div></section>
+      <div id="w-done" class="form" style="gap:12px" hidden role="status"><p id="w-msg"></p><pre id="w-text" style="margin:0;padding:15px;border:1px solid var(--line-strong);border-radius:12px;white-space:pre-wrap;font:500 1rem/1.5 var(--body)"></pre><div><button class="copy" type="button" data-copy="w-text">Copy</button></div><div id="w-backup" class="form" style="gap:10px;justify-items:start" hidden><a class="mail" id="w-mail" href="#">Send us a copy by email</a></div></div></section>
     <section id="l-terms" tabindex="-1"><h3>Pre-order terms</h3>
       <ul><li>One lunchbox costs <span data-price>€24,95</span> as a pre-order. Delivery in the Netherlands is <span data-ship>€6,95</span> per order, and campus pickup is free.</li>
         <li>You can order up to <span data-max>5</span> lunchboxes at a time.</li>

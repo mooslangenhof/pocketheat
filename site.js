@@ -69,6 +69,8 @@ const onNetlify = /netlify\.app$/.test(location.hostname) || (location.protocol.
   };
   const makeCode = () => { const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let c = "PH-"; for (let i = 0; i < 4; i++) c += a[Math.floor(Math.random() * a.length)]; return c; };
   const ascii = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 .,'\-\/()+:@?]/g, "").replace(/\s+/g, " ").trim();
+  /* backup: opens the buyer's own email app with everything filled in. Nothing is sent until they press send */
+  const mailTo = (link, box, subject, text) => { $(box).hidden = !CONFIG.email; $(link).href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}`; };
   const save = async fields => {
     if (!onNetlify) return false;
     try { const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fields).toString() }); return r.ok; } catch (e) { return false; }
@@ -87,6 +89,7 @@ const onNetlify = /netlify\.app$/.test(location.hostname) || (location.protocol.
     $("#co-pay").textContent = `Pay ${eur(sum)}`; $("#co-pay").href = CONFIG.revolutLink; $("#co-amt").textContent = eur(sum); $("#co-note").textContent = note;
     $("#bt-amt").textContent = eur(sum); $("#bt-ref").textContent = note; $("#o-email2").textContent = email;
     $("#o-details").textContent = `Order ${code}\nName: ${name}\nEmail: ${email}\nLunchboxes: ${qty}\n${deliv}\nTotal: ${eur(sum)}`;
+    mailTo("#o-mail", "#o-backup", `PocketHeat order ${code}`, $("#o-details").textContent);
     $("#o-saved").hidden = true; $("#o-copybox").hidden = true;
     go(2); drawQR();
     /* saved with Netlify Forms. If that fails, the buyer is asked to send the details */
@@ -111,6 +114,7 @@ const onNetlify = /netlify\.app$/.test(location.hostname) || (location.protocol.
     if (bad) { $("#wd [aria-invalid]").focus(); return; }
     const sent = new Date().toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" });
     $("#w-text").textContent = `I withdraw from my PocketHeat order.\nOrder code: ${order || "not known"}\nName: ${name}\nEmail: ${email}\nSent: ${sent}`;
+    mailTo("#w-mail", "#w-backup", `PocketHeat withdrawal ${order || name}`, $("#w-text").textContent);
     const ok = await save({ "form-name": "withdrawal", "bot-field": "", order, name, email, sent });
     $("#w-msg").textContent = ok ? "We received your withdrawal. We will confirm it by email. Keep this copy:" : `We could not send this from the site. Please send this message to ${CONFIG.email || "@pocketheat.official on Instagram"}:`;
     $("#wd").hidden = true; $("#w-done").hidden = false;
